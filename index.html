@@ -627,13 +627,14 @@
   #about.in .about-step:nth-child(3){animation-delay:.2s}
   @media (prefers-reduced-motion: reduce){#about.in .about-step{animation:none}}
   /* Focus effect: the section in the centre of the screen stays sharp and
-     full colour, sections above and below it are softly blurred and dimmed.
-     Subtle only (2.5px blur, light dim) so nearby text is still readable.
+     full colour, sections above and below it are only very slightly blurred
+     and dimmed (0.8px blur, 90% opacity, almost no desaturation) so nearby
+     text, for example Contact under Education, is still clearly readable.
      Hero and navigation are never blurred. JS toggles .is-active / .is-dimmed
      on scroll; the transition gives the soft fade between states. */
   section.focus-section{transition:opacity .65s var(--ease),transform .65s var(--ease),filter .6s var(--ease)}
   section.focus-section.is-active{filter:blur(0) saturate(1);opacity:1}
-  section.focus-section.is-dimmed{filter:blur(2.5px) saturate(.88) brightness(.985);opacity:.62}
+  section.focus-section.is-dimmed{filter:blur(.8px) saturate(.97) brightness(.995);opacity:.9}
   /* Preserve the scroll-reveal hidden state: a section that has not revealed
      yet stays invisible, dimming never makes it appear early */
   section.focus-section.rv:not(.in).is-dimmed{opacity:0}
